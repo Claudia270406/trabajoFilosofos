@@ -1,10 +1,11 @@
 package progamacionSeryProc.trabajoFilósofos;
+
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.LongAdder;
 import java.util.concurrent.locks.ReentrantLock;
 
-public class EstrategiaTryLock implements EstrategiaCena {
+public class EstrategiaTryLockB implements EstrategiaCenaB {
     /** Número de filósofos y de cubiertos. */
     private static final int N = 5;
     /** Tiempo máximo (ms) de espera por el segundo cubierto. */
@@ -19,7 +20,7 @@ public class EstrategiaTryLock implements EstrategiaCena {
     private final LongAdder reintentosFallidos = new LongAdder();
 
     /** Crea la mesa con cinco cubiertos justos (FIFO). */
-    public EstrategiaTryLock() {
+    public EstrategiaTryLockB() {
         for (int i = 0; i < N; i++) {
             cubiertos[i] = new ReentrantLock(true);
         }
