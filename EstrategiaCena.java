@@ -1,29 +1,29 @@
-package progamacionSeryProc.trabajoFilósofos;
-
+/**
+ * Contrato común de las estrategias para evitar el deadlock.
+ * <p>
+ * El filósofo no sabe CÓMO se consiguen los cubiertos: solo llama a
+ * {@link #antesDeComer} y {@link #despuesDeComer}. Gracias a esto la
+ * Estrategia A y la Estrategia B son intercambiables en el {@code Main}
+ * sin tocar el código del filósofo (patrón Strategy).
+ */
 public interface EstrategiaCena {
 
     /**
-     * Bloquea al hilo llamante hasta que el filósofo dispone de sus dos cubiertos.
+     * Bloquea al filósofo hasta que pueda comer con seguridad
+     * (cuando vuelve, ya tiene sus dos cubiertos).
      *
-     * @param id identificador del filósofo (1..5)
-     * @throws InterruptedException si el hilo es interrumpido mientras espera
+     * @param f filósofo que quiere comer
+     * @throws InterruptedException si lo interrumpen mientras espera
      */
-    void tomarCubiertos(int id) throws InterruptedException;
+    void antesDeComer(Filosofo f) throws InterruptedException;
 
     /**
-     * Libera los dos cubiertos del filósofo. Debe llamarse solo tras un
-     * {@link #tomarCubiertos(int)} exitoso.
+     * Suelta los cubiertos (y todo lo que la estrategia haya reservado).
      *
-     * @param id identificador del filósofo (1..5)
+     * @param f filósofo que ha terminado de comer
      */
-    void soltarCubiertos(int id);
+    void despuesDeComer(Filosofo f);
 
-    /**
-     * @return número acumulado de intentos fallidos de adquirir ambos cubiertos
-     *         (0 si la estrategia no reintenta)
-     */
-    long getReintentosFallidos();
-
-    /** @return nombre legible de la estrategia, para la tabla comparativa */
+    /** @return nombre de la estrategia, para mostrarlo por pantalla. */
     String getNombre();
 }
