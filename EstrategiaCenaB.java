@@ -1,6 +1,7 @@
 package progamacionSeryProc.trabajoFilósofos;
 
-public interface EstrategiaCena {
+
+public interface EstrategiaCenaB {
 
     /**
      * Bloquea al hilo llamante hasta que el filósofo dispone de sus dos cubiertos.
@@ -27,3 +28,4 @@ public interface EstrategiaCena {
     /** @return nombre legible de la estrategia, para la tabla comparativa */
     String getNombre();
 }
+
