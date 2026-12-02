@@ -1,10 +1,13 @@
 package progamacionSeryProc.trabajoFilósofos;
+
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicIntegerArray;
 import java.util.concurrent.atomic.LongAdder;
+
+
 
 public class EstrategiaB {
     private static final int N = 5;
@@ -33,7 +36,7 @@ public class EstrategiaB {
      * @param id identificador (1..5)
      * @param e estrategia de sincronización a utilizar
      */
-    private static void vivir(int id, EstrategiaCena e) {
+    private static void vivir(int id, EstrategiaCenaB e) {
         int izq = id, der = id % N + 1;
         try {
             while (!Thread.currentThread().isInterrupted()) {
@@ -67,7 +70,7 @@ public class EstrategiaB {
      * @throws InterruptedException si el hilo principal es interrumpido
      */
     public static void main(String[] args) throws InterruptedException {
-        EstrategiaCena estrategia = new EstrategiaTryLock();
+        EstrategiaCenaB estrategia = new EstrategiaTryLockB();
         ExecutorService pool = Executors.newFixedThreadPool(N);
         for (int i = 1; i <= N; i++) {
             final int id = i;
